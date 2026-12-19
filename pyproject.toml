@@ -1,0 +1,24 @@
+[project]
+name = "hyprcontrols"
+version = "0.1.0"
+description = "Webcam hand-gesture pointing and window control for Hyprland"
+authors = [
+    { name = "Mooshy-Swags", email = "mooshyrocks@gmail.com" }
+]
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = [
+    "mediapipe<1",
+    "opencv-python>=5.1.0.95",
+    "pyqt6>=6.12.1",
+]
+
+[project.scripts]
+hyprcontrols-calibrate = "hyprcontrols.calibration.app:main"
+hyprcontrols-test = "hyprcontrols.apps.tester:main"
+hyprcontrols-daemon = "hyprcontrols.apps.daemon:main"
+hyprcontrols-spike = "hyprcontrols.apps.spike:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
